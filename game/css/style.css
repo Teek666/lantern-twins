@@ -1,0 +1,118 @@
+/* Lantern Twins — warm lantern-lit UI, phone-first, panels stack on narrow
+   screens and sit side by side on wide ones. */
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: radial-gradient(1200px 700px at 50% -10%, #4a2f1d 0%, #2b1a10 55%, #1a0f08 100%);
+  color: #f5e6c8;
+  overflow-x: hidden;
+}
+#app { min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 10px 12px 14px; gap: 10px; }
+
+/* ---------- HUD ---------- */
+#hud {
+  width: 100%; max-width: 1320px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: linear-gradient(180deg, rgba(84,52,28,.92), rgba(58,35,18,.92));
+  border: 1px solid #8a5a2b; border-radius: 14px; padding: 8px 14px;
+  box-shadow: 0 4px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,214,150,.25);
+}
+#game-title { font-size: 22px; font-weight: bold; letter-spacing: .5px; color: #ffd98a; }
+#level-name { font-size: 13px; color: #e8cfa0; font-style: italic; }
+#hud-center { text-align: center; }
+#remaining {
+  font-size: 26px; font-weight: bold; color: #fff3d6; line-height: 1;
+  text-shadow: 0 0 14px rgba(255,180,60,.55);
+}
+#found-dots { display: flex; gap: 5px; justify-content: center; margin-top: 5px; }
+#found-dots .dot {
+  width: 11px; height: 11px; border-radius: 50%;
+  border: 2px solid #c98f3d; background: transparent;
+}
+#found-dots .dot.found { background: #ffb340; box-shadow: 0 0 8px rgba(255,180,60,.9); }
+#hud-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.stat { text-align: center; min-width: 52px; }
+.stat-label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #cfa96e; }
+.stat span:last-child { font-size: 19px; font-weight: bold; color: #fff3d6; font-variant-numeric: tabular-nums; }
+.hud-btn {
+  font-family: inherit; font-size: 15px; font-weight: bold; cursor: pointer;
+  color: #3a2410; background: linear-gradient(180deg, #ffd98a, #f0b34e);
+  border: 1px solid #a8742c; border-radius: 10px; padding: 9px 13px; min-height: 44px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.4);
+}
+.hud-btn:active { transform: translateY(1px); }
+.hud-btn:disabled { opacity: .45; cursor: default; }
+
+/* ---------- Panels ---------- */
+#panels {
+  width: 100%; max-width: 1320px;
+  display: flex; gap: 14px; justify-content: center; align-items: flex-start;
+}
+.panel { flex: 1 1 0; max-width: 648px; text-align: center; }
+.panel canvas {
+  width: 100%; height: auto; display: block; cursor: pointer; touch-action: manipulation;
+  border: 3px solid #8a5a2b; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.55), inset 0 0 0 2px rgba(0,0,0,.35);
+  background: #241407;
+}
+.panel figcaption { margin-top: 5px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #cfa96e; }
+#tip { font-size: 14px; color: #d9bd8a; font-style: italic; text-align: center; }
+
+/* ---------- Overlay (cover / level select / complete / win) ---------- */
+#overlay {
+  position: fixed; inset: 0; display: none; z-index: 10;
+  background: rgba(16,8,3,.72); backdrop-filter: blur(2px);
+  align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
+}
+#overlay.show { display: flex; }
+#overlay-card {
+  width: 100%; max-width: 860px; text-align: center;
+  background: linear-gradient(180deg, #4c3018, #33200f);
+  border: 2px solid #a8742c; border-radius: 18px; padding: 26px 26px 22px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,214,150,.3);
+}
+#overlay-card h1 { font-size: 40px; color: #ffd98a; letter-spacing: 1px; text-shadow: 0 2px 0 #6b4214; }
+#overlay-card h2 { font-size: 30px; color: #ffd98a; }
+#overlay-card .sub { margin: 6px 0 4px; font-size: 16px; color: #ecd3a4; font-style: italic; }
+#overlay-card .how { margin: 10px auto 4px; max-width: 620px; font-size: 15px; line-height: 1.5; color: #e2c491; }
+.level-cards { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.level-card {
+  font-family: inherit; cursor: pointer; width: 248px; padding: 10px 10px 12px;
+  background: linear-gradient(180deg, #5d3c1e, #41281279);
+  background-color: #4a2f16;
+  border: 2px solid #a8742c; border-radius: 14px; color: #f5e6c8;
+  box-shadow: 0 6px 16px rgba(0,0,0,.45);
+}
+.level-card:hover, .level-card:active { border-color: #ffd98a; }
+.level-card canvas { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #8a5a2b; }
+.level-card .lc-name { margin-top: 9px; font-size: 18px; font-weight: bold; color: #ffd98a; }
+.level-card .lc-meta { margin-top: 2px; font-size: 13px; color: #d9bd8a; }
+.level-card .lc-best { margin-top: 3px; font-size: 13px; color: #9fd68a; min-height: 16px; }
+.score-table { margin: 16px auto 6px; max-width: 360px; font-size: 17px; }
+.score-table div { display: flex; justify-content: space-between; padding: 5px 4px; border-bottom: 1px dashed rgba(207,169,110,.4); }
+.score-table .total { font-size: 22px; font-weight: bold; color: #ffd98a; border-bottom: none; }
+.overlay-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+.big-btn {
+  font-family: inherit; font-size: 18px; font-weight: bold; cursor: pointer;
+  color: #3a2410; background: linear-gradient(180deg, #ffe3a3, #f0b34e);
+  border: 1px solid #a8742c; border-radius: 12px; padding: 13px 24px; min-height: 52px;
+  box-shadow: 0 3px 8px rgba(0,0,0,.45);
+}
+.big-btn.secondary { background: linear-gradient(180deg, #8a6844, #6b4a2a); color: #f5e6c8; }
+.big-btn:active { transform: translateY(1px); }
+
+/* ---------- Narrow screens: stack panels, shrink HUD ---------- */
+@media (max-width: 760px) {
+  #app { padding: 8px 8px 12px; gap: 8px; }
+  #panels { flex-direction: column; align-items: center; gap: 8px; }
+  .panel { width: 100%; max-width: 560px; }
+  #game-title { font-size: 17px; }
+  #level-name { font-size: 11px; }
+  #remaining { font-size: 21px; }
+  .stat { min-width: 42px; }
+  .stat span:last-child { font-size: 16px; }
+  .hud-btn { font-size: 13px; padding: 8px 10px; }
+  #overlay-card h1 { font-size: 30px; }
+  .level-card { width: 100%; max-width: 340px; }
+}
